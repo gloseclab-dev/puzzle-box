@@ -50,7 +50,7 @@ A lightweight image tile-placement puzzle game available in two editions:
 puzzle-game-/
 ├── assets/
 │   ├── example.jpg       # Default puzzle image
-│   ├── logo.png          # README logo
+│   ├── icon.ico          # README logo
 │   └── icon.ico          # Application icon
 ├── index.html            # Web app entry point
 ├── styles.css            # Responsive desktop & mobile layout and theme
