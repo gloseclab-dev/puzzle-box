@@ -83,12 +83,36 @@ celerybeat-schedule
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archives and temporary files
+*.zip
+*.bak
+*.tmp
+
+# Node / frontend tooling (if used locally)
+node_modules/
+npm-debug.log*
 
 # Spyder project settings
 .spyderproject

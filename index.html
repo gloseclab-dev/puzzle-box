@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Square Tile Puzzle</title>
+  <link rel="icon" href="assets/icon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Tile Puzzle</h1>
+        <p class="subtitle">Drag or tap pieces to rebuild the image</p>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Puzzle controls">
+        <label class="control-group" for="grid-size">
+          <span>Grid</span>
+          <select id="grid-size" aria-label="Grid size">
+            <option value="3">3 × 3</option>
+            <option value="4">4 × 4</option>
+            <option value="5" selected>5 × 5</option>
+          </select>
+        </label>
+
+        <label class="btn btn-secondary file-btn" for="image-upload">
+          Open Image
+          <input id="image-upload" type="file" accept="image/*" hidden />
+        </label>
+
+        <button id="preview-btn" class="btn btn-secondary" type="button" aria-pressed="false">
+          Preview
+        </button>
+
+        <button id="restart-btn" class="btn btn-primary" type="button">
+          Restart
+        </button>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-live="polite">
+      <div class="stat-pill">
+        <span class="stat-label">Placed</span>
+        <strong id="placed-stat">0 / 25</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Moves</span>
+        <strong id="moves-stat">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Time</span>
+        <strong id="timer-stat">00:00</strong>
+      </div>
+      <p id="status-message" class="status-message" role="status"></p>
+    </section>
+
+    <main class="workspace">
+      <section class="board-panel" aria-label="Puzzle board">
+        <div id="board-wrapper" class="board-wrapper">
+          <div id="puzzle-board" class="puzzle-board" role="grid" aria-label="Puzzle target grid"></div>
+
+          <div id="reference-overlay" class="reference-overlay" hidden>
+            <img id="reference-img" alt="Reference puzzle image" />
+          </div>
+
+          <div id="win-overlay" class="win-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <div class="win-card">
+              <h2 id="win-title">Puzzle Solved!</h2>
+              <p id="win-summary">Completed in 00:00 with 0 moves.</p>
+              <button id="play-again-btn" class="btn btn-primary" type="button">Play Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="tray-panel" aria-label="Piece tray">
+        <div class="tray-header">
+          <h2>Pieces</h2>
+          <span id="tray-count" class="tray-count">25 remaining</span>
+        </div>
+        <div id="piece-tray" class="piece-tray" tabindex="0" aria-label="Unplaced puzzle pieces"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
