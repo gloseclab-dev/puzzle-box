@@ -1,3 +1,14 @@
+<div align="center">
+  <img src="assets/logo.png" alt="Square Tile Puzzle Logo" width="160" />
+
+  <p>
+    <img src="https://img.shields.io/badge/Web-HTML5%20%7C%20CSS3%20%7C%20JS-e34f26?style=flat-square&logo=html5&logoColor=white" alt="Web Edition" />
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Desktop-tkinter%20%2B%20Pillow-22d3ee?style=flat-square" alt="Desktop Edition" />
+    <img src="https://img.shields.io/badge/Mobile-Responsive-success?style=flat-square" alt="Responsive" />
+  </p>
+</div>
+
 # Square Tile Puzzle
 
 A lightweight image tile-placement puzzle game available in two editions:
@@ -18,6 +29,18 @@ A lightweight image tile-placement puzzle game available in two editions:
 
 ---
 
+## Screenshots
+
+### Responsive Web Edition — Desktop
+
+![Desktop Web Edition](assets/screenshots/web-desktop.png)
+
+### Python 3 Desktop Edition
+
+![Python 3 Desktop Edition](assets/screenshots/python-desktop.png)
+
+---
+
 ## Tech Stack & Project Structure
 
 - **Web Edition**: HTML5, CSS3 (Grid + responsive media queries), Vanilla JavaScript (`PointerEvent` drag-and-drop + `<canvas>` tile slicing)
@@ -27,6 +50,7 @@ A lightweight image tile-placement puzzle game available in two editions:
 puzzle-game-/
 ├── assets/
 │   ├── example.jpg       # Default puzzle image
+│   ├── logo.png          # README logo
 │   └── icon.ico          # Application icon
 ├── index.html            # Web app entry point
 ├── styles.css            # Responsive desktop & mobile layout and theme
