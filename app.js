@@ -26,8 +26,11 @@
     gridSize: 5,
     sourceImage: null,
     objectUrl: null,
+    imageLoadRequestId: 0,
+    pendingObjectUrls: new Map(),
     moves: 0,
     elapsedSeconds: 0,
+    timerStartedAt: null,
     timerId: null,
     solved: false,
     selectedPiece: null,
@@ -46,8 +49,11 @@
 
   function stopTimer() {
     if (state.timerId !== null) {
+      state.elapsedSeconds = Math.floor((Date.now() - state.timerStartedAt) / 1000);
       clearInterval(state.timerId);
       state.timerId = null;
+      state.timerStartedAt = null;
+      timerStat.textContent = formatTime(state.elapsedSeconds);
     }
   }
 
@@ -55,8 +61,9 @@
     if (state.timerId !== null || state.solved) {
       return;
     }
+    state.timerStartedAt = Date.now() - state.elapsedSeconds * 1000;
     state.timerId = setInterval(() => {
-      state.elapsedSeconds += 1;
+      state.elapsedSeconds = Math.floor((Date.now() - state.timerStartedAt) / 1000);
       timerStat.textContent = formatTime(state.elapsedSeconds);
     }, 1000);
   }
@@ -443,8 +450,22 @@
   }
 
   function loadImageFromSrc(src, { isObjectUrl = false } = {}) {
+    const requestId = ++state.imageLoadRequestId;
+
+    // A newer request makes pending uploads obsolete; release their URLs now.
+    state.pendingObjectUrls.forEach((pendingUrl) => URL.revokeObjectURL(pendingUrl));
+    state.pendingObjectUrls.clear();
+    if (isObjectUrl) {
+      state.pendingObjectUrls.set(requestId, src);
+    }
+
     const img = new Image();
     img.onload = () => {
+      if (requestId !== state.imageLoadRequestId) {
+        if (isObjectUrl) URL.revokeObjectURL(src);
+        return;
+      }
+      state.pendingObjectUrls.delete(requestId);
       if (state.objectUrl && state.objectUrl !== src) {
         URL.revokeObjectURL(state.objectUrl);
         state.objectUrl = null;
@@ -461,8 +482,12 @@
     img.onerror = () => {
       if (isObjectUrl) {
         URL.revokeObjectURL(src);
+        state.pendingObjectUrls.delete(requestId);
       }
-      setStatus('Could not load the selected image file. Please choose a valid PNG, JPG, or WebP image.');
+      if (requestId !== state.imageLoadRequestId) {
+        return;
+      }
+      setStatus('Could not decode that image. Choose a supported PNG, JPEG, WebP, BMP, or GIF image.');
       if (!state.sourceImage) {
         restartBtn.disabled = true;
         previewBtn.disabled = true;
@@ -488,11 +513,6 @@
   imageUploadInput.addEventListener('change', (event) => {
     const file = event.target.files && event.target.files[0];
     if (!file) {
-      return;
-    }
-    if (!file.type.startsWith('image/')) {
-      setStatus('Unsupported file type. Please choose an image file.');
-      imageUploadInput.value = '';
       return;
     }
     const url = URL.createObjectURL(file);

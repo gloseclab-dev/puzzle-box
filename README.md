@@ -20,7 +20,7 @@ A lightweight image tile-placement puzzle game available in two editions:
 ## How to Play
 
 1. Choose a grid size (**3×3**, **4×4**, or **5×5**; defaults to **5×5**).
-2. Load the included default image (`assets/example.jpg`) or click **Open Image** to upload/open any PNG, JPG, WebP, BMP, or GIF picture (automatically center-cropped to a square).
+2. Load the included default image (`assets/example.jpg`) or click **Open Image** to upload/open a PNG, JPEG, WebP, BMP, or GIF picture supported by your browser or Pillow (automatically center-cropped to a square).
 3. Move shuffled pieces from the **Pieces** tray onto the **Puzzle Board**:
    - **Desktop**: Drag and drop pieces between the tray and board cells (dropping onto an occupied cell swaps pieces), or click to select a piece and click a target cell.
    - **Mobile / Touch**: Touch-drag pieces directly onto cells, or tap to select a piece and tap a cell to place/swap.
@@ -44,7 +44,7 @@ A lightweight image tile-placement puzzle game available in two editions:
 ## Tech Stack & Project Structure
 
 - **Web Edition**: HTML5, CSS3 (Grid + responsive media queries), Vanilla JavaScript (`PointerEvent` drag-and-drop + `<canvas>` tile slicing)
-- **Desktop Edition**: Python 3.13+, `tkinter` (standard library), `Pillow` (`PIL.Image`, `PIL.ImageOps`, `PIL.ImageTk`)
+- **Desktop Edition**: Python 3.10+, `tkinter` (standard library), `Pillow` (`PIL.Image`, `PIL.ImageOps`, `PIL.ImageTk`)
 
 ```text
 puzzle-game-/

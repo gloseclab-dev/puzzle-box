@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import random
 import tkinter as tk
+import warnings
 from pathlib import Path
 from tkinter import filedialog, messagebox
 from PIL import Image, ImageOps, ImageTk
@@ -19,6 +20,7 @@ DEFAULT_GRID_SIZE = 5
 TRAY_TILE_PX = 68
 TRAY_GAP_PX = 8
 DRAG_THRESHOLD_PX = 6
+MAX_IMAGE_PIXELS = 40_000_000
 
 BG_COLOR = "#0f172a"
 SURFACE_COLOR = "#1e293b"
@@ -353,9 +355,20 @@ class PuzzleApp:
 
     def load_image(self, path: Path, show_error: bool = True) -> None:
         try:
-            with Image.open(path) as img:
-                transposed = ImageOps.exif_transpose(img)
-                rgb_img = transposed.convert("RGB")
+            # Treat Pillow's decompression-bomb warning as a load failure too.
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", Image.DecompressionBombWarning)
+                with Image.open(path) as img:
+                    if img.width * img.height > MAX_IMAGE_PIXELS:
+                        raise ValueError(
+                            f"Image is too large. Maximum size is {MAX_IMAGE_PIXELS:,} pixels."
+                        )
+                    transposed = ImageOps.exif_transpose(img)
+                    if transposed.width * transposed.height > MAX_IMAGE_PIXELS:
+                        raise ValueError(
+                            f"Image is too large. Maximum size is {MAX_IMAGE_PIXELS:,} pixels."
+                        )
+                    rgb_img = transposed.convert("RGB")
         except Exception as exc:
             if show_error:
                 messagebox.showerror(
