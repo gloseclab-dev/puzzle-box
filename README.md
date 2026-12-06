@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.png" alt="Square Tile Puzzle Logo" width="160" />
+  <img src="assets/icon.ico" alt="Square Tile Puzzle Logo" width="160" />
 
   <p>
     <img src="https://img.shields.io/badge/Web-HTML5%20%7C%20CSS3%20%7C%20JS-e34f26?style=flat-square&logo=html5&logoColor=white" alt="Web Edition" />
